@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-kernel:
+    name: Rust Stylus Netting Kernel (0 crates)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust unit & 256-graph conservation fuzz tests
+        working-directory: stylus-kernel
+        run: cargo test --verbose
+
+      - name: Build release binary with zero warnings
+        working-directory: stylus-kernel
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo build --release
+
+      - name: Run Rust kernel self-test
+        working-directory: stylus-kernel
+        run: ./target/release/stylusclear-kernel self-test
+
+  foundry-verify:
+    name: Solidity 0.8.24 Atomic USDG Vault & Fuzzing (Foundry)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Run Solidity unit & 512-run fuzz conservation tests
+        env:
+          FOUNDRY_OFFLINE: "false"
+        run: forge test -vv
+
+  node-verify:
+    name: Typecheck, Rust-TS Parity, CLI & Live MCP (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rust Stylus kernel release binary for live parity tests
+        working-directory: stylus-kernel
+        run: cargo build --release
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Verify browser simulator JS syntax
+        run: node --check docs/app.js
+
+      - name: Strict TypeScript typecheck
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ts-check"
+          npm --prefix "$RUNNER_TEMP/ts-check" install --no-save --no-audit --no-fund typescript@5.9.3 @types/node@24.19.5
+          "$RUNNER_TEMP/ts-check/node_modules/.bin/tsc" -p tsconfig.json --noEmit --typeRoots "$RUNNER_TEMP/ts-check/node_modules/@types"
+
+      - name: Run zero-dependency Node 24 test suite (Rust <-> TS parity & Live MCP E2E)
+        run: node --test ./tests/*.test.ts
+
+      - name: Smoke-test offline CLI scenario
+        run: node ./src/cli.ts scenario latam-cycle
+
+  browser-audit:
+    name: Playwright Subpath & XSS Audit (/stylusclear-arbitrum/)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright & Chromium
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run Playwright Chromium Subpath & XSS Audit (/stylusclear-arbitrum/)
+        run: python ./tests/playwright-subpath-audit.py

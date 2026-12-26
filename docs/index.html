@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';">
+  <title>StylusClear — Real-Time USDG Multi-Party Invoice Netting on Arbitrum Stylus</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-row">
+          <img class="brand-icon" src="./favicon.svg" alt="StylusClear emblem" width="40" height="40">
+          <div>
+            <p class="eyebrow">Arbitrum Open House Sao Paulo · Stylus Rust WASM + Solidity + Paxos USDG</p>
+            <h1>StylusClear Treasury Clearing Simulator</h1>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="badge badge-cyan">u128 Exact · 6-Dec USDG</span>
+          <span class="badge badge-emerald">0 Dust Loss · Strict CSP Offline</span>
+        </div>
+      </div>
+      <p class="hero-lead">
+        Eliminate 60%–87%+ redundant cross-border stablecoin liquidity across LATAM, US, EU, and APAC B2B supply chains.
+        StylusClear pairs a deterministic Rust Stylus multilateral cycle-peeling kernel with an atomic Solidity
+        <code>USDGNettingVault</code> verified on-chain via Keccak-256 &amp; EIP-712 conservation proofs.
+      </p>
+    </header>
+
+    <section class="panel" aria-labelledby="scenarios-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="scenarios-heading">1. Select Real-World LATAM / Global B2B USDG Clearing Scenario</h2>
+          <p class="muted">Runs 100% locally in-browser with byte-for-byte hash parity against the Rust Stylus kernel and Foundry Solidity vault.</p>
+        </div>
+        <div id="verdict-pill" class="verdict-pill verdict-ok" role="status" aria-live="polite">VERIFIED CONSERVATION PROOF</div>
+      </div>
+
+      <div class="scenario-grid">
+        <button id="scenario-latam" type="button" class="scenario-btn is-active">
+          <span class="scenario-tag">Scenario 1 · LATAM/US/EU/APAC</span>
+          <strong class="scenario-title">Sao Paulo–US–EU 5-Party Supply-Chain Cycle</strong>
+          <span class="scenario-sub">8 invoices · $1.59M gross → $200k net (87.42% USDG saved, 1 party $0 cash)</span>
+        </button>
+
+        <button id="scenario-agency" type="button" class="scenario-btn">
+          <span class="scenario-tag">Scenario 2 · Global Mesh</span>
+          <strong class="scenario-title">High-Volume Agency Subcontractor Netting</strong>
+          <span class="scenario-sub">6 studios (BR/US/PT/UK/AR/JP) · 10 invoices · multilateral compression</span>
+        </button>
+
+        <button id="scenario-attack" type="button" class="scenario-btn">
+          <span class="scenario-tag">Scenario 3 · Security Guardrail</span>
+          <strong class="scenario-title">Unbalanced / Tampered Batch Rejected</strong>
+          <span class="scenario-sub">Inflated credit + tampered seal + replayed batchHash → blocked deterministically</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Clearing KPIs">
+      <article class="kpi-card">
+        <span class="kpi-label">Gross Obligation Volume</span>
+        <strong id="kpi-gross" class="kpi-value">0.000000 USDG</strong>
+        <span id="kpi-gross-sub" class="kpi-sub">0 cross-border invoices</span>
+      </article>
+      <article class="kpi-card kpi-highlight">
+        <span class="kpi-label">Netted Atomic USDG Settlement</span>
+        <strong id="kpi-net" class="kpi-value">0.000000 USDG</strong>
+        <span id="kpi-net-sub" class="kpi-sub">0 active clearing legs</span>
+      </article>
+      <article class="kpi-card kpi-emerald">
+        <span class="kpi-label">USDG Liquidity Saved</span>
+        <strong id="kpi-saved" class="kpi-value">0.000000 USDG (0.00%)</strong>
+        <span id="kpi-saved-sub" class="kpi-sub">0 zero-cash-movement parties</span>
+      </article>
+      <article class="kpi-card kpi-cyan">
+        <span class="kpi-label">Stylus WASM Compute Gas Saved</span>
+        <strong id="kpi-gas" class="kpi-value">0.00%</strong>
+        <span id="kpi-gas-sub" class="kpi-sub">Stylus Ink vs Pure EVM loop</span>
+      </article>
+    </section>
+
+    <section class="two-col">
+      <article class="panel">
+        <div class="section-head">
+          <div>
+            <h2>2. Gross vs Netted USDG Flow Topology</h2>
+            <p class="muted">Compare redundant cross-border gross obligations against atomic <code>USDGNettingVault</code> clearing.</p>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Flow graph mode">
+            <button id="view-netted" type="button" class="toggle-btn is-active">Netted Vault Flows</button>
+            <button id="view-gross" type="button" class="toggle-btn">Gross Invoices</button>
+          </div>
+        </div>
+        <div id="flow-graph-host" class="svg-host" aria-label="USDG Flow Topology SVG"></div>
+      </article>
+
+      <article class="panel">
+        <div class="section-head">
+          <div>
+            <h2>3. Liquidity Compression &amp; Stylus Gas Model</h2>
+            <p class="muted">Exact decomposition: Bilateral + Multilateral Cycles + Pass-Through = Liquidity Saved.</p>
+          </div>
+        </div>
+        <div id="bars-host" class="svg-host" aria-label="Liquidity and Gas Comparison Chart"></div>
+        <div id="breakdown-chips" class="chip-grid"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>4. Participant Net Position Ledger &amp; Atomic Vault Clearing Legs</h2>
+          <p class="muted">Strictly sorted ascending EVM addresses, disjoint debtor/creditor sets, exact <code>sum(Debits) == sum(Credits)</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Participant</th>
+              <th>EVM Address</th>
+              <th class="num">Gross Payable</th>
+              <th class="num">Gross Receivable</th>
+              <th class="num">Net Position (USDG)</th>
+              <th>Vault Role</th>
+              <th class="num">Liquidity Saved</th>
+            </tr>
+          </thead>
+          <tbody id="positions-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <article class="panel">
+        <div class="section-head">
+          <div>
+            <h2>5. Eliminated Bilateral &amp; Multilateral Cycles</h2>
+            <p class="muted">Deterministic canonical BFS cycle peeling preserves every participant's exact net position.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kind</th>
+                <th class="num">Hops</th>
+                <th>Cycle Path</th>
+                <th class="num">Bottleneck</th>
+                <th class="num">Gross Eliminated</th>
+              </tr>
+            </thead>
+            <tbody id="cycles-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="section-head">
+          <div>
+            <h2>6. Cryptographic Conservation Proof &amp; Guardrails</h2>
+            <p class="muted">Byte-for-byte parity with Rust <code>stylusclear-kernel</code> and Solidity <code>USDGNettingVault.sol</code>.</p>
+          </div>
+        </div>
+        <dl id="proof-dl" class="proof-dl"></dl>
+        <div class="audit-box">
+          <h3>Verification Checks &amp; Violations</h3>
+          <ul id="violation-list" class="violation-list"></ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>7. Custom Batch JSON Workbench &amp; Proof Exports</h2>
+          <p class="muted">Edit invoices, inject adversarial tamper deltas, re-verify locally, and export signed-ready JSON or Printable HTML proof.</p>
+        </div>
+        <div class="action-row">
+          <button id="sim-run-btn" type="button" class="btn btn-primary">Compute Netting &amp; Verify</button>
+          <button id="btn-download-json" type="button" class="btn btn-secondary">Export Settlement Proof (.json)</button>
+          <button id="btn-download-html" type="button" class="btn btn-secondary">Export Printable Report (.html)</button>
+        </div>
+      </div>
+      <label class="sr-only" for="sim-input">Batch JSON Input</label>
+      <textarea id="sim-input" class="json-editor" rows="12" spellcheck="false"></textarea>
+      <p id="editor-error" class="error-banner" role="alert"></p>
+    </section>
+
+    <footer class="footer">
+      <p>StylusClear v1.0.0 · Built for Arbitrum Open House Sao Paulo: Online Buildathon · Zero External Dependencies · Offline Strict CSP</p>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

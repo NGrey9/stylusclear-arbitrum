@@ -1,0 +1,49 @@
+{
+  "name": "@veristack/stylusclear-arbitrum",
+  "version": "1.0.0",
+  "description": "StylusClear — Real-Time USDG Multi-Party Invoice Netting & LATAM/Global B2B Treasury Clearing Engine on Arbitrum Stylus (Rust) + Solidity with Atomic USDGNettingVault, Native Treasury MCP Server, and Zero-Install Browser Simulator.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Thanh Nhan / VeriStack Studio <nguyennhanqng123@gmail.com>",
+  "homepage": "https://ngrey9.github.io/stylusclear-arbitrum/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/stylusclear-arbitrum.git"
+  },
+  "keywords": [
+    "arbitrum",
+    "arbitrum-stylus",
+    "rust-wasm",
+    "paxos-usdg",
+    "usdg",
+    "stablecoin",
+    "b2b-treasury",
+    "invoice-netting",
+    "multilateral-clearing",
+    "latam",
+    "mcp",
+    "solidity"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": "./src/core/netting-engine.ts",
+    "./crypto": "./src/core/crypto.ts",
+    "./cli": "./src/cli.ts",
+    "./mcp": "./src/mcp-server.ts"
+  },
+  "bin": {
+    "stylusclear": "./src/cli.ts",
+    "stylusclear-mcp": "./src/mcp-server.ts"
+  },
+  "scripts": {
+    "cli": "node ./src/cli.ts",
+    "mcp": "node ./src/mcp-server.ts",
+    "test": "node --test ./tests/*.test.ts",
+    "test:ui": "python ./tests/playwright-subpath-audit.py",
+    "verify": "node --test ./tests/*.test.ts && python ./tests/playwright-subpath-audit.py"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

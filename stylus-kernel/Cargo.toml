@@ -1,0 +1,23 @@
+[package]
+name = "stylusclear-kernel"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+description = "StylusClear deterministic u128 multi-party USDG invoice netting & conservation proof kernel (Arbitrum Stylus WASM ready, 0 external crates)"
+
+[lib]
+name = "stylusclear_kernel"
+path = "src/lib.rs"
+
+[[bin]]
+name = "stylusclear-kernel"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
